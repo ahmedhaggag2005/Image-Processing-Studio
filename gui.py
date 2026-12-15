@@ -1,5 +1,6 @@
 
-# Ahmed Haggag and Mohamed Ragab
+# أحمد حجاج أحمد شعبان 20241700022 
+# محمد رجب محمد قرني 2023170495
 import sys
 import os
 import time
