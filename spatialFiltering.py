@@ -1,3 +1,4 @@
+#زياد هشام زكى أحمد طه 2023170245
 import numpy as np
 
 def pad_image(image, pad_height, pad_width):
