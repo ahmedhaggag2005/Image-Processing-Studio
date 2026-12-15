@@ -1,6 +1,3 @@
-
-# أحمد حجاج أحمد شعبان 20241700022 
-# محمد رجب محمد قرني 2023170495
 import sys
 import os
 import time
@@ -26,6 +23,37 @@ SLIDER_STYLE = """
     QSlider::handle:horizontal:pressed { background: #16a34a; cursor: grabbing; }
 """
 
+ACTION_BTN_STYLE = """
+    QPushButton {
+        background-color: #1e293b;
+        border: 1px solid #475569;
+        border-radius: 6px;
+        padding: 10px 14px;
+        color: #f8fafc;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+    }
+    QPushButton:hover {
+        background-color: #334155;
+        border-color: #64748b;
+    }
+    QPushButton:pressed {
+        background-color: #475569;
+    }
+    QPushButton:checked {
+        background-color: #2563eb;
+        border-color: #3b82f6;
+        color: white;
+        font-weight: bold;
+    }
+    QPushButton:disabled {
+        color: #64748b;
+        border-color: #1e293b;
+        background-color: #0f172a;
+    }
+"""
+
 DARK_THEME = """
     QMainWindow, QWidget { 
         background-color: #0f172a; 
@@ -35,21 +63,21 @@ DARK_THEME = """
     }
     QPushButton { 
         background-color: #1e293b; 
-        border: 1px solid #334155; 
+        border: 1px solid #475569; 
         border-radius: 6px;
-        padding: 10px 20px; 
+        padding: 10px 18px; 
         color: #f8fafc; 
-        font-size: 15px; 
+        font-size: 14px; 
         font-weight: 500;
         text-align: center; 
     }
-    QPushButton:hover { background-color: #334155; border-color: #475569; }
+    QPushButton:hover { background-color: #334155; border-color: #64748b; }
     QPushButton:pressed { background-color: #475569; }
     QPushButton:disabled { color: #64748b; border-color: #1e293b; background-color: #0f172a; }
     
     QComboBox { 
         background-color: #1e293b; 
-        border: 1px solid #334155; 
+        border: 1px solid #475569; 
         border-radius: 6px;
         padding: 8px 12px; 
         color: white; 
@@ -59,7 +87,7 @@ DARK_THEME = """
         subcontrol-origin: margin; 
         subcontrol-position: top right; 
         width: 40px;
-        border-left: 1px solid #334155; 
+        border-left: 1px solid #475569; 
         border-top-right-radius: 6px; 
         border-bottom-right-radius: 6px;
         background-color: #334155; 
@@ -75,7 +103,7 @@ DARK_THEME = """
     QComboBox QAbstractItemView { 
         background-color: #1e293b; 
         selection-background-color: #2563eb; 
-        border: 1px solid #334155; 
+        border: 1px solid #475569; 
     }
     
     QSlider { border: none; background: transparent; }
@@ -88,23 +116,74 @@ DARK_THEME = """
     
     QSpinBox, QDoubleSpinBox { 
         background-color: #1e293b; 
-        border: 1px solid #334155; 
+        border: 1px solid #475569; 
         border-radius: 6px; 
         padding: 6px; 
         color: white; 
         font-size: 14px;
     }
     
-    QScrollBar:vertical { background: #0f172a; width: 12px; border: none; }
-    QScrollBar:horizontal { background: #0f172a; height: 12px; border: none; }
-    QScrollBar::handle:vertical { background: #475569; border-radius: 6px; min-height: 30px; }
-    QScrollBar::handle:horizontal { background: #475569; border-radius: 6px; min-width: 30px; }
+    QScrollBar:vertical {
+        background: rgba(15, 23, 42, 0.35);
+        width: 8px;
+        margin: 4px 2px 4px 2px;
+        border: none;
+        border-radius: 4px;
+    }
+    QScrollBar::handle:vertical {
+        background: rgba(148, 163, 184, 0.45);
+        border-radius: 4px;
+        min-height: 28px;
+    }
+    QScrollBar::handle:vertical:hover {
+        background: rgba(148, 163, 184, 0.75);
+    }
+    QScrollBar::handle:vertical:pressed {
+        background: #22c55e;
+    }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+        height: 0px;
+        width: 0px;
+        background: none;
+        border: none;
+    }
+    QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical {
+        background: none;
+    }
+
+    QScrollBar:horizontal {
+        background: rgba(15, 23, 42, 0.35);
+        height: 8px;
+        margin: 2px 4px 2px 4px;
+        border: none;
+        border-radius: 4px;
+    }
+    QScrollBar::handle:horizontal {
+        background: rgba(148, 163, 184, 0.45);
+        border-radius: 4px;
+        min-width: 28px;
+    }
+    QScrollBar::handle:horizontal:hover {
+        background: rgba(148, 163, 184, 0.75);
+    }
+    QScrollBar::handle:horizontal:pressed {
+        background: #22c55e;
+    }
+    QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal {
+        height: 0px;
+        width: 0px;
+        background: none;
+        border: none;
+    }
+    QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal {
+        background: none;
+    }
 """
 
 OP_BUTTON_STYLE = """
     QPushButton {
         background-color: #1e293b; 
-        border: 1px solid #334155; 
+        border: 1px solid #475569; 
         border-radius: 8px;
         padding: 12px 16px; 
         color: #f8fafc; 
@@ -113,7 +192,7 @@ OP_BUTTON_STYLE = """
         text-align: center;
         min-height: 44px;
     }
-    QPushButton:hover { background-color: #334155; border-color: #475569; }
+    QPushButton:hover { background-color: #334155; border-color: #64748b; }
     QPushButton:pressed { background-color: #475569; }
     QPushButton:checked { 
         background-color: #2563eb; 
@@ -127,14 +206,14 @@ OP_BUTTON_STYLE = """
 TOGGLE_BTN_STYLE = """
     QPushButton {
         background-color: #1e293b;
-        border: 1px solid #334155;
+        border: 1px solid #475569;
         border-radius: 6px;
         padding: 8px 16px;
         color: #f8fafc;
         font-size: 14px;
         font-weight: 500;
     }
-    QPushButton:hover { background-color: #334155; border-color: #475569; }
+    QPushButton:hover { background-color: #334155; border-color: #64748b; }
     QPushButton:pressed { background-color: #475569; }
     QPushButton:checked {
         background-color: #2563eb;
@@ -289,7 +368,7 @@ class SpectrumViewerWindow(QDialog):
             self.image_display.setPixmap(spectrum_pixmap.scaled(1200, 800, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
         layout.addWidget(self.image_display, stretch=1)
         bc = QWidget(); bl = QHBoxLayout(bc); bl.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        cb = QPushButton("Close"); cb.setStyleSheet("background-color:#334155;border:none;color:white;font-weight:bold;font-size:15px;padding:10px 32px;border-radius:6px;")
+        cb = QPushButton("Close"); cb.setStyleSheet("background-color:#334155;border:1px solid #475569;color:white;font-weight:bold;font-size:15px;padding:10px 32px;border-radius:6px;")
         cb.clicked.connect(self.accept); bl.addWidget(cb); layout.addWidget(bc)
 
 # --- CANVAS ---
@@ -359,10 +438,10 @@ class CanvasWidget(QFrame):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Image Processing Studio"); self.resize(1400, 900); self.setStyleSheet(DARK_THEME)
-        self.BTN_PRIMARY_STYLE = "background-color:#2563eb;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;"
-        self.BTN_COMPARE_STYLE = "background-color:#7c3aed;border:none;color:white;font-weight:bold;padding:12px 24px;font-size:16px;"
-        self.BTN_APPLY_GREEN = "background-color:#16a34a;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;"
+        self.setWindowTitle("Image Processing Studio — v2.3"); self.resize(1400, 900); self.setStyleSheet(DARK_THEME)
+        self.BTN_PRIMARY_STYLE = "background-color:#2563eb;border:1px solid #3b82f6;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;"
+        self.BTN_COMPARE_STYLE = "background-color:#7c3aed;border:1px solid #8b5cf6;border-radius:6px;color:white;font-weight:bold;padding:12px 24px;font-size:16px;"
+        self.BTN_APPLY_GREEN = "background-color:#16a34a;border:1px solid #22c55e;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;"
 
         self.original_pixmap = None
         self.long_term_history = []
@@ -376,9 +455,8 @@ class MainWindow(QMainWindow):
         self._is_busy = False
         self.point_invert = False; self.point_grayscale = False
         self.edge_on = False
-        # Frequency domain state
-        self.freq_filter_type = 'low'  # 'low' or 'high'
-        self.freq_filter_kind = 'gaussian'  # 'gaussian', 'butterworth', 'ideal'
+        self.freq_filter_type = 'low'
+        self.freq_filter_kind = 'gaussian'
         self.freq_order = 2
         self.threadpool = QThreadPool(); self._workers = []
         self._original_status_text = "No image chosen yet"
@@ -404,7 +482,7 @@ class MainWindow(QMainWindow):
         self.redo_btn = QPushButton("Redo"); self.redo_btn.clicked.connect(self.redo); self.redo_btn.setEnabled(False); tb.addWidget(self.redo_btn)
         tb.addSpacing(24)
         self.discard_btn = QPushButton("Discard Changes")
-        self.discard_btn.setStyleSheet("background-color:#ef4444;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
+        self.discard_btn.setStyleSheet("background-color:#ef4444;border:1px solid #f87171;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
         self.discard_btn.clicked.connect(self.discard_changes)
         self.discard_btn.setEnabled(False)
         tb.addWidget(self.discard_btn)
@@ -433,7 +511,7 @@ class MainWindow(QMainWindow):
         
         self.menu_widget = QWidget()
         self.menu_widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
-        mlay = QVBoxLayout(self.menu_widget); mlay.setContentsMargins(0, 0, 0, 0); mlay.setSpacing(10)
+        mlay = QVBoxLayout(self.menu_widget); mlay.setContentsMargins(0, 0, 4, 0); mlay.setSpacing(10)
         self.point_btn = QPushButton("Point Operations"); self.point_btn.setCheckable(True); self.point_btn.setStyleSheet(OP_BUTTON_STYLE); self.point_btn.clicked.connect(lambda: self.select_operation('point')); mlay.addWidget(self.point_btn)
         self.spatial_btn = QPushButton("Spatial Filtering"); self.spatial_btn.setCheckable(True); self.spatial_btn.setStyleSheet(OP_BUTTON_STYLE); self.spatial_btn.clicked.connect(lambda: self.select_operation('spatial')); mlay.addWidget(self.spatial_btn)
         self.frequency_btn = QPushButton("Frequency-Domain"); self.frequency_btn.setCheckable(True); self.frequency_btn.setStyleSheet(OP_BUTTON_STYLE); self.frequency_btn.clicked.connect(lambda: self.select_operation('frequency')); mlay.addWidget(self.frequency_btn)
@@ -443,25 +521,37 @@ class MainWindow(QMainWindow):
 
         self.menu_scroll = QScrollArea()
         self.menu_scroll.setWidgetResizable(True)
+        self.menu_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.menu_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         self.menu_scroll.setFrameShape(QFrame.Shape.NoFrame)
         self.menu_scroll.setStyleSheet("background: transparent; border: none;")
         self.menu_scroll.setWidget(self.menu_widget)
         rl.addWidget(self.menu_scroll, stretch=1)
         
         self.back_btn = QPushButton("Back to Operations")
-        self.back_btn.setStyleSheet("background-color:#334155;border:1px solid #475569;color:#e2e8f0;font-weight:bold;padding:12px 20px;border-radius:6px;text-align:left;font-size:15px;")
+        self.back_btn.setStyleSheet("background-color:#334155;border:1px solid #64748b;color:#f8fafc;font-weight:bold;padding:12px 20px;border-radius:6px;text-align:left;font-size:15px;")
         self.back_btn.clicked.connect(self.back_to_menu)
         self.back_btn.setVisible(False)
         rl.addWidget(self.back_btn)
         
         self.stacked_controls = QStackedWidget()
+        self.stacked_controls.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.stacked_controls.addWidget(self.create_point_ops_page())
         self.stacked_controls.addWidget(self.create_spatial_page())
         self.stacked_controls.addWidget(self.create_frequency_page())
         self.stacked_controls.addWidget(self.create_histogram_page())
         self.stacked_controls.addWidget(self.create_geometric_page())
-        self.stacked_controls.setVisible(False)
-        rl.addWidget(self.stacked_controls, stretch=1)
+
+        self.controls_scroll = QScrollArea()
+        self.controls_scroll.setWidgetResizable(True)
+        self.controls_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.controls_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.controls_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        self.controls_scroll.setStyleSheet("background: transparent; border: none;")
+        self.controls_scroll.setWidget(self.stacked_controls)
+        self.controls_scroll.setVisible(False)
+        rl.addWidget(self.controls_scroll, stretch=1)
+
         hsplit.addWidget(rw); hsplit.setSizes([1000, 400]); hsplit.setHandleWidth(10)
         for wt in (QPushButton,):
             for w in self.findChildren(wt): w.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -501,7 +591,6 @@ class MainWindow(QMainWindow):
             self.apply_spatial_btn.setStyleSheet(self.BTN_APPLY_GREEN if has_spatial else self.BTN_PRIMARY_STYLE)
 
     def get_widget_state(self):
-        """Captures the current values of all sliders and toggles."""
         return {
             'brightness': self.brightness_slider.value(),
             'contrast': self.contrast_slider.value(),
@@ -520,23 +609,19 @@ class MainWindow(QMainWindow):
         }
 
     def set_widget_state(self, state):
-        """Restores slider values and toggles from a saved state dictionary."""
         if not state:
-            # Default state
             self.reset_point_ops()
             self.reset_spatial()
             self.reset_frequency()
             self._refresh_apply_buttons()
             return
 
-        # 1. Block signals so we don't trigger renders while restoring
         sliders = [self.brightness_slider, self.contrast_slider, self.gamma_slider, 
                    self.threshold_slider, self.mean_slider, self.gaussian_slider, self.sharpen_slider,
                    self.freq_cutoff_slider]
         for s in sliders: s.blockSignals(True)
         self.freq_order_spin.blockSignals(True)
 
-        # 2. Set values
         self.brightness_slider.setValue(state.get('brightness', 0))
         self.contrast_slider.setValue(state.get('contrast', 100))
         self.gamma_slider.setValue(state.get('gamma', 10))
@@ -550,10 +635,11 @@ class MainWindow(QMainWindow):
         self.point_invert = state.get('invert', False)
         self.point_grayscale = state.get('grayscale', False)
         self.edge_on = state.get('edge', False)
+        if hasattr(self, 'edge_btn'):
+            self.edge_btn.setChecked(self.edge_on)
         self.freq_filter_type = state.get('freq_type', 'low')
         self.freq_filter_kind = state.get('freq_kind', 'gaussian')
 
-        # 3. Manually update the text labels (since signals are blocked)
         self.brightness_upd(state.get('brightness', 0))
         self.contrast_upd(state.get('contrast', 100))
         self.gamma_upd(state.get('gamma', 10))
@@ -563,7 +649,6 @@ class MainWindow(QMainWindow):
         self.sharpen_upd(state.get('sharpen', 50))
         self.freq_cutoff_upd(state.get('freq_cutoff', 50))
 
-        # 4. Update frequency toggle buttons
         self.freq_low_btn.setChecked(self.freq_filter_type == 'low')
         self.freq_high_btn.setChecked(self.freq_filter_type == 'high')
         self.freq_gaussian_btn.setChecked(self.freq_filter_kind == 'gaussian')
@@ -571,13 +656,11 @@ class MainWindow(QMainWindow):
         self.freq_ideal_btn.setChecked(self.freq_filter_kind == 'ideal')
         self._update_freq_order_visibility()
 
-        # 5. Unblock signals
         for s in sliders: s.blockSignals(False)
         self.freq_order_spin.blockSignals(False)
         self._refresh_apply_buttons()
 
     def _update_freq_order_visibility(self):
-        """Show/hide order spinbox based on filter kind."""
         is_butterworth = self.freq_filter_kind == 'butterworth'
         self.freq_order_row.setVisible(is_butterworth)
 
@@ -591,7 +674,7 @@ class MainWindow(QMainWindow):
         op_map[op_type].setChecked(True)
         self.current_operation_type = op_type
         self.menu_scroll.setVisible(False); self.back_btn.setVisible(True)
-        self.stacked_controls.setVisible(True); self.stacked_controls.setCurrentIndex(idx_map[op_type])
+        self.controls_scroll.setVisible(True); self.stacked_controls.setCurrentIndex(idx_map[op_type])
         title = op_map[op_type].text()
         self.ops_header.setText(f"<h2 style='font-size: 20px; font-weight: bold; margin: 2px 0;'>{title}</h2>")
         self._refresh_apply_buttons()
@@ -600,7 +683,7 @@ class MainWindow(QMainWindow):
         self.reset_current_session()
         for btn in self.op_buttons_list(): btn.setChecked(False)
         self.current_operation_type = None
-        self.stacked_controls.setVisible(False); self.back_btn.setVisible(False)
+        self.controls_scroll.setVisible(False); self.back_btn.setVisible(False)
         self.menu_scroll.setVisible(True); self.ops_header.setText("<h2 style='font-size: 20px; font-weight: bold; margin: 2px 0;'>Operations</h2>")
 
     def op_buttons_list(self):
@@ -632,6 +715,8 @@ class MainWindow(QMainWindow):
         self.current_step = -1; self.redo_stack = []
         self.point_invert = False; self.point_grayscale = False
         self.edge_on = False
+        if hasattr(self, 'edge_btn'):
+            self.edge_btn.setChecked(False)
         self.freq_filter_type = 'low'; self.freq_filter_kind = 'gaussian'; self.freq_order = 2
         self.canvas.set_image(pm)
         self.refresh_history_ui()
@@ -704,6 +789,8 @@ class MainWindow(QMainWindow):
         self.current_step = -1; self.redo_stack = []
         self.point_invert = False; self.point_grayscale = False
         self.edge_on = False
+        if hasattr(self, 'edge_btn'):
+            self.edge_btn.setChecked(False)
         self.freq_filter_type = 'low'; self.freq_filter_kind = 'gaussian'; self.freq_order = 2
         if self.original_pixmap is not None: self.canvas.set_image(self.original_pixmap)
         self.apply_point_btn.setEnabled(False); self.apply_point_btn.setStyleSheet(self.BTN_PRIMARY_STYLE)
@@ -813,10 +900,10 @@ class MainWindow(QMainWindow):
         lay.addLayout(tf); lay.addSpacing(16)
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Conversions & Effects</b>"))
         bl = QHBoxLayout()
-        bi = QPushButton("Invert"); bi.clicked.connect(self.toggle_invert); bl.addWidget(bi)
-        bg = QPushButton("Grayscale"); bg.clicked.connect(self.toggle_grayscale); bl.addWidget(bg)
+        bi = QPushButton("Invert"); bi.setStyleSheet(ACTION_BTN_STYLE); bi.clicked.connect(self.toggle_invert); bl.addWidget(bi)
+        bg = QPushButton("Grayscale"); bg.setStyleSheet(ACTION_BTN_STYLE); bg.clicked.connect(self.toggle_grayscale); bl.addWidget(bg)
         lay.addLayout(bl); lay.addSpacing(16)
-        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
+        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:1px solid #f87171;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
         r.clicked.connect(self.reset_current_session); lay.addWidget(r)
         self.apply_point_btn = QPushButton("Apply Point Operation"); self.apply_point_btn.setStyleSheet(self.BTN_PRIMARY_STYLE)
         self.apply_point_btn.setEnabled(False); self.apply_point_btn.clicked.connect(self.apply_point_filter); lay.addWidget(self.apply_point_btn)
@@ -888,22 +975,22 @@ class MainWindow(QMainWindow):
         self.back_to_menu()
 
     def create_spatial_page(self):
-        p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(16, 16, 16, 16); lay.setSpacing(16)
+        p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(16, 16, 16, 16); lay.setSpacing(14)
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Smoothing & Noise Removal</b>"))
         f = QFormLayout()
         c, self.mean_slider, self.mean_label, self.mean_upd = self.make_slider_row(3, 11, 3, step=2); f.addRow("Mean Blur (k):", c)
         c, self.gaussian_slider, self.gaussian_label, self.gaussian_upd = self.make_slider_row(3, 11, 3, step=2); f.addRow("Gaussian (k):", c)
-        lay.addLayout(f); lay.addSpacing(16)
+        lay.addLayout(f); lay.addSpacing(12)
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Sharpening & Detail Enhancement</b>"))
         sf_ = QFormLayout()
         c, self.sharpen_slider, self.sharpen_label, self.sharpen_upd = self.make_slider_row(0, 100, 50, suffix="%"); sf_.addRow("Strength:", c)
-        lay.addLayout(sf_); lay.addSpacing(16)
-        bl = QHBoxLayout()
-        eb = QPushButton("Edge Detection"); eb.clicked.connect(self.toggle_edge); bl.addWidget(eb)
-        emb = QPushButton("Emboss Effect"); emb.clicked.connect(lambda: self._show_coming_soon("Emboss Effect")); bl.addWidget(emb)
-        lay.addLayout(bl); lay.addSpacing(16)
-        nb = QPushButton("Noise Removal (Median Filter)"); nb.clicked.connect(lambda: self._show_coming_soon("Noise Removal (Median Filter)")); lay.addWidget(nb); lay.addSpacing(16)
-        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
+        lay.addLayout(sf_); lay.addSpacing(12)
+        bl = QHBoxLayout(); bl.setSpacing(10)
+        self.edge_btn = QPushButton("Edge Detection"); self.edge_btn.setCheckable(True); self.edge_btn.setStyleSheet(ACTION_BTN_STYLE); self.edge_btn.clicked.connect(self.toggle_edge); bl.addWidget(self.edge_btn)
+        emb = QPushButton("Emboss Effect"); emb.setStyleSheet(ACTION_BTN_STYLE); emb.clicked.connect(lambda: self._show_coming_soon("Emboss Effect")); bl.addWidget(emb)
+        lay.addLayout(bl); lay.addSpacing(10)
+        nb = QPushButton("Noise Removal (Median Filter)"); nb.setStyleSheet(ACTION_BTN_STYLE); nb.clicked.connect(lambda: self._show_coming_soon("Noise Removal (Median Filter)")); lay.addWidget(nb); lay.addSpacing(12)
+        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:1px solid #f87171;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
         r.clicked.connect(self.reset_current_session); lay.addWidget(r)
         self.apply_spatial_btn = QPushButton("Apply Spatial Filter"); self.apply_spatial_btn.setStyleSheet(self.BTN_PRIMARY_STYLE)
         self.apply_spatial_btn.setEnabled(False); self.apply_spatial_btn.clicked.connect(self.apply_spatial_filter); lay.addWidget(self.apply_spatial_btn)
@@ -918,13 +1005,18 @@ class MainWindow(QMainWindow):
         self.mean_upd(3); self.gaussian_upd(3); self.sharpen_upd(50)
         for s in (self.mean_slider, self.gaussian_slider, self.sharpen_slider): s.blockSignals(False)
         self.edge_on = False
+        if hasattr(self, 'edge_btn'):
+            self.edge_btn.setChecked(False)
         self.apply_spatial_btn.setEnabled(False); self.apply_spatial_btn.setStyleSheet(self.BTN_PRIMARY_STYLE)
 
-    def toggle_edge(self): self.edge_on = not self.edge_on; self._schedule('spatial', 'edge')
+    def toggle_edge(self):
+        self.edge_on = not self.edge_on
+        if hasattr(self, 'edge_btn'):
+            self.edge_btn.setChecked(self.edge_on)
+        self._schedule('spatial', 'edge')
 
     # ========== FREQUENCY OPS ==========
     def _apply_frequency_filter(self):
-        """Apply frequency filter to base image and add to short-term history."""
         base = self._get_base_for_render()
         if base is None: return
         self._is_busy = True; self._show_loading()
@@ -1001,7 +1093,6 @@ class MainWindow(QMainWindow):
     def create_frequency_page(self):
         p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(16, 16, 16, 16); lay.setSpacing(16)
         
-        # Filter Type
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Filter Type</b>"))
         type_row = QHBoxLayout()
         self.freq_low_btn = QPushButton("Low Pass"); self.freq_low_btn.setCheckable(True); self.freq_low_btn.setChecked(True)
@@ -1011,7 +1102,6 @@ class MainWindow(QMainWindow):
         type_row.addWidget(self.freq_low_btn); type_row.addWidget(self.freq_high_btn)
         lay.addLayout(type_row); lay.addSpacing(16)
         
-        # Filter Kind
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Filter Kind</b>"))
         kind_row = QHBoxLayout()
         self.freq_gaussian_btn = QPushButton("Gaussian"); self.freq_gaussian_btn.setCheckable(True); self.freq_gaussian_btn.setChecked(True)
@@ -1023,13 +1113,11 @@ class MainWindow(QMainWindow):
         kind_row.addWidget(self.freq_gaussian_btn); kind_row.addWidget(self.freq_butterworth_btn); kind_row.addWidget(self.freq_ideal_btn)
         lay.addLayout(kind_row); lay.addSpacing(16)
         
-        # Cutoff
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Parameters</b>"))
         f = QFormLayout()
         c, self.freq_cutoff_slider, self.freq_cutoff_label, self.freq_cutoff_upd = self.make_slider_row(10, 200, 50); f.addRow("Cutoff Radius:", c)
         lay.addLayout(f); lay.addSpacing(8)
         
-        # Order (only for Butterworth)
         self.freq_order_row = QWidget()
         of = QFormLayout(self.freq_order_row); of.setContentsMargins(0, 0, 0, 0)
         self.freq_order_spin = QSpinBox(); self.freq_order_spin.setRange(1, 10); self.freq_order_spin.setValue(2)
@@ -1038,12 +1126,11 @@ class MainWindow(QMainWindow):
         self._update_freq_order_visibility()
         lay.addSpacing(16)
         
-        # Action buttons
         bl = QHBoxLayout()
-        spec_btn = QPushButton("Show Spectrum"); spec_btn.clicked.connect(self.show_magnitude_spectrum); bl.addWidget(spec_btn)
+        spec_btn = QPushButton("Show Spectrum"); spec_btn.setStyleSheet(ACTION_BTN_STYLE); spec_btn.clicked.connect(self.show_magnitude_spectrum); bl.addWidget(spec_btn)
         lay.addLayout(bl); lay.addSpacing(16)
         
-        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
+        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:1px solid #f87171;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
         r.clicked.connect(self.reset_current_session); lay.addWidget(r)
         self.apply_freq_btn = QPushButton("Apply Frequency Filter"); self.apply_freq_btn.setStyleSheet(self.BTN_PRIMARY_STYLE)
         self.apply_freq_btn.setEnabled(False); self.apply_freq_btn.clicked.connect(self.commit_frequency_filter); lay.addWidget(self.apply_freq_btn)
@@ -1077,9 +1164,9 @@ class MainWindow(QMainWindow):
     def create_histogram_page(self):
         p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(16, 16, 16, 16); lay.setSpacing(16)
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Histogram Visualization</b>"))
-        sh = QPushButton("Show Histogram"); sh.clicked.connect(lambda: self._show_coming_soon("Histogram Visualization")); lay.addWidget(sh); lay.addSpacing(16)
+        sh = QPushButton("Show Histogram"); sh.setStyleSheet(ACTION_BTN_STYLE); sh.clicked.connect(lambda: self._show_coming_soon("Histogram Visualization")); lay.addWidget(sh); lay.addSpacing(16)
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Histogram Equalization</b>"))
-        eq = QPushButton("Equalize Histogram"); eq.clicked.connect(lambda: self._show_coming_soon("Histogram Equalization")); lay.addWidget(eq); lay.addSpacing(16)
+        eq = QPushButton("Equalize Histogram"); eq.setStyleSheet(ACTION_BTN_STYLE); eq.clicked.connect(lambda: self._show_coming_soon("Histogram Equalization")); lay.addWidget(eq); lay.addSpacing(16)
         lay.addWidget(QLabel("<b style='color:#22c55e;font-size:18px;'>Contrast Stretch</b>"))
         self.min_thresh_slider = QSlider(Qt.Orientation.Horizontal); self.min_thresh_slider.setRange(0, 255); self.min_thresh_slider.setValue(0); self.min_thresh_slider.setStyleSheet(SLIDER_STYLE)
         self.max_thresh_slider = QSlider(Qt.Orientation.Horizontal); self.max_thresh_slider.setRange(0, 255); self.max_thresh_slider.setValue(255); self.max_thresh_slider.setStyleSheet(SLIDER_STYLE)
@@ -1094,7 +1181,7 @@ class MainWindow(QMainWindow):
         self.min_thresh_slider.valueChanged.connect(on_min); self.max_thresh_slider.valueChanged.connect(on_max)
         mr = QHBoxLayout(); mr.addWidget(QLabel("Min Threshold:")); mr.addWidget(self.min_thresh_slider); mr.addWidget(self.min_val_label); lay.addLayout(mr)
         xr = QHBoxLayout(); xr.addWidget(QLabel("Max Threshold:")); xr.addWidget(self.max_thresh_slider); xr.addWidget(self.max_val_label); lay.addLayout(xr)
-        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:none;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
+        r = QPushButton("Reset"); r.setStyleSheet("background-color:#ef4444;border:1px solid #f87171;border-radius:6px;color:white;font-weight:bold;padding:10px 24px;font-size:15px;")
         r.clicked.connect(self.reset_current_session); lay.addWidget(r)
         b = QPushButton("Apply Stretch"); b.setStyleSheet(self.BTN_PRIMARY_STYLE); b.clicked.connect(lambda: self._show_coming_soon("Contrast Stretch")); lay.addWidget(b); lay.addStretch(); return p
     def reset_histogram(self):
@@ -1105,42 +1192,42 @@ class MainWindow(QMainWindow):
 
     # ========== GEOMETRIC OPS ==========
     def create_geometric_page(self):
-            p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(14, 10, 14, 10); lay.setSpacing(6)
-            hdr_style = "color:#22c55e;font-size:15px;font-weight:bold;"
-            spin_style = "padding:4px 6px;font-size:13px;"
+        p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(14, 10, 14, 10); lay.setSpacing(6)
+        hdr_style = "color:#22c55e;font-size:15px;font-weight:bold;"
+        spin_style = "padding:4px 6px;font-size:13px;"
 
-            lay.addWidget(QLabel(f"<span style='{hdr_style}'>Interpolation Method</span>"))
-            ip = QComboBox(); ip.addItems(["Nearest Neighbor", "Bilinear", "Bicubic"])
-            ip.setStyleSheet("padding:5px 10px;font-size:13px;")
-            lay.addWidget(ip); lay.addSpacing(4)
+        lay.addWidget(QLabel(f"<span style='{hdr_style}'>Interpolation Method</span>"))
+        ip = QComboBox(); ip.addItems(["Nearest Neighbor", "Bilinear", "Bicubic"])
+        ip.setStyleSheet("padding:5px 10px;font-size:13px;")
+        lay.addWidget(ip); lay.addSpacing(4)
 
-            lay.addWidget(QLabel(f"<span style='{hdr_style}'>Rotation</span>"))
-            rf = QFormLayout(); rf.setVerticalSpacing(4); rf.setContentsMargins(0, 0, 0, 0)
-            self.rot_spin = QSpinBox(); self.rot_spin.setRange(-360, 360); self.rot_spin.setSuffix(" deg"); self.rot_spin.setValue(0)
-            self.rot_spin.setStyleSheet(spin_style)
-            rf.addRow("Angle:", self.rot_spin); lay.addLayout(rf); lay.addSpacing(4)
+        lay.addWidget(QLabel(f"<span style='{hdr_style}'>Rotation</span>"))
+        rf = QFormLayout(); rf.setVerticalSpacing(4); rf.setContentsMargins(0, 0, 0, 0)
+        self.rot_spin = QSpinBox(); self.rot_spin.setRange(-360, 360); self.rot_spin.setSuffix(" deg"); self.rot_spin.setValue(0)
+        self.rot_spin.setStyleSheet(spin_style)
+        rf.addRow("Angle:", self.rot_spin); lay.addLayout(rf); lay.addSpacing(4)
 
-            lay.addWidget(QLabel(f"<span style='{hdr_style}'>Scaling</span>"))
-            sff = QFormLayout(); sff.setVerticalSpacing(4); sff.setContentsMargins(0, 0, 0, 0)
-            self.scale_spin = QDoubleSpinBox(); self.scale_spin.setRange(0.1, 5.0); self.scale_spin.setSingleStep(0.1); self.scale_spin.setValue(1.0)
-            self.scale_spin.setStyleSheet(spin_style)
-            sff.addRow("Factor:", self.scale_spin); lay.addLayout(sff); lay.addSpacing(4)
+        lay.addWidget(QLabel(f"<span style='{hdr_style}'>Scaling</span>"))
+        sff = QFormLayout(); sff.setVerticalSpacing(4); sff.setContentsMargins(0, 0, 0, 0)
+        self.scale_spin = QDoubleSpinBox(); self.scale_spin.setRange(0.1, 5.0); self.scale_spin.setSingleStep(0.1); self.scale_spin.setValue(1.0)
+        self.scale_spin.setStyleSheet(spin_style)
+        sff.addRow("Factor:", self.scale_spin); lay.addLayout(sff); lay.addSpacing(4)
 
-            lay.addWidget(QLabel(f"<span style='{hdr_style}'>Translation</span>"))
-            tf = QFormLayout(); tf.setVerticalSpacing(4); tf.setContentsMargins(0, 0, 0, 0)
-            self.x_spin = QSpinBox(); self.x_spin.setRange(-500, 500); self.x_spin.setSuffix(" px"); self.x_spin.setStyleSheet(spin_style)
-            self.y_spin = QSpinBox(); self.y_spin.setRange(-500, 500); self.y_spin.setSuffix(" px"); self.y_spin.setStyleSheet(spin_style)
-            tf.addRow("X Offset:", self.x_spin)
-            tf.addRow("Y Offset:", self.y_spin); lay.addLayout(tf); lay.addSpacing(6)
+        lay.addWidget(QLabel(f"<span style='{hdr_style}'>Translation</span>"))
+        tf = QFormLayout(); tf.setVerticalSpacing(4); tf.setContentsMargins(0, 0, 0, 0)
+        self.x_spin = QSpinBox(); self.x_spin.setRange(-500, 500); self.x_spin.setSuffix(" px"); self.x_spin.setStyleSheet(spin_style)
+        self.y_spin = QSpinBox(); self.y_spin.setRange(-500, 500); self.y_spin.setSuffix(" px"); self.y_spin.setStyleSheet(spin_style)
+        tf.addRow("X Offset:", self.x_spin)
+        tf.addRow("Y Offset:", self.y_spin); lay.addLayout(tf); lay.addSpacing(6)
 
-            r = QPushButton("Reset")
-            r.setStyleSheet("background-color:#ef4444;border:none;color:white;font-weight:bold;padding:8px 18px;font-size:14px;")
-            r.clicked.connect(self.reset_current_session); lay.addWidget(r)
+        r = QPushButton("Reset")
+        r.setStyleSheet("background-color:#ef4444;border:1px solid #f87171;border-radius:6px;color:white;font-weight:bold;padding:8px 18px;font-size:14px;")
+        r.clicked.connect(self.reset_current_session); lay.addWidget(r)
 
-            b = QPushButton("Apply Transformation")
-            b.setStyleSheet("background-color:#2563eb;border:none;color:white;font-weight:bold;padding:8px 18px;font-size:14px;")
-            b.clicked.connect(lambda: self._show_coming_soon("Geometric Transformations")); lay.addWidget(b)
-            lay.addStretch(); return p
+        b = QPushButton("Apply Transformation")
+        b.setStyleSheet("background-color:#2563eb;border:1px solid #3b82f6;border-radius:6px;color:white;font-weight:bold;padding:8px 18px;font-size:14px;")
+        b.clicked.connect(lambda: self._show_coming_soon("Geometric Transformations")); lay.addWidget(b)
+        lay.addStretch(); return p
 
     def reset_geometric(self):
         self.rot_spin.setValue(0); self.scale_spin.setValue(1.0); self.x_spin.setValue(0); self.y_spin.setValue(0)

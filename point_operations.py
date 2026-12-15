@@ -1,5 +1,3 @@
-#عبدالرحمن وليد محمود عطية 2023170323
-
 # adjust_brightness()
 
 def adjust_brightness(image, value):
