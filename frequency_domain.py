@@ -1,3 +1,5 @@
+#يوسف محمد شعبان على 20241701033
+#يوسف امير امام امام 20241701009
 import numpy as np
 
 def next_power_of_two(value):
