@@ -7,6 +7,22 @@ Built as the Project 6 deliverable for the Image Processing course (FCIS, Ain Sh
 
 ![Logo](logo.png)
 
+## Team
+
+Project 6, Milestone 1. Every module carries its author's name and student ID at the top of
+the file.
+
+| Part | File | Written by |
+|---|---|---|
+| Point operations (brightness, contrast, negative, grayscale, gamma, thresholding) | `point_operations.py` | عبدالرحمن وليد محمود عطية — 2023170323 |
+| Spatial filtering (2D convolution, mean/Gaussian blur, sharpen, edge detection) | `spatialFiltering.py` | زياد هشام زكى أحمد طه — 2023170245 |
+| Histogram processing | not implemented yet | محمد رجب محمد قرني — 2023170495 |
+| Frequency domain (from-scratch FFT, masks, filtering, spectrum) | `frequency_domain.py` | يوسف محمد شعبان علي — 20241701033، يوسف امير امام امام — 20241701009 |
+| Geometric transformations | not implemented yet | أحمد حجاج أحمد شعبان — 20241700022 |
+| Interface (window, canvas, panels, history, threading) | `gui.py` | يوسف محمد شعبان علي — 20241701033، أحمد حجاج أحمد شعبان — 20241700022 |
+
+The Windows executable is attached to the repository's Releases page.
+
 ## Features
 
 ### Point operations — `point_operations.py`
@@ -185,6 +201,6 @@ The executable is written to `dist/`.
 ## Usage
 
 1. Open an image from the toolbar.
-2. Pick a category on the left, then adjust the parameters.
+2. Pick a category on the right, then adjust the parameters.
 3. Apply. The result appears in the Processed pane and is added to the history.
 4. Compare the two panes, or export the result.
