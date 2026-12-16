@@ -5,7 +5,7 @@ a = Analysis(
     ['gui.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('sounds', 'sounds')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
