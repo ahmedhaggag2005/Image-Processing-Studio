@@ -1,6 +1,4 @@
-"""El mo3alagat el asasya lel histogram fe Image Processing Studio."""
-
-
+# محمد رجب محمد قرني         2023170495
 def grayscale(image):
     """7awwel sora RGB le daraget noor grayscale men 0 le 255."""
     if not image:
