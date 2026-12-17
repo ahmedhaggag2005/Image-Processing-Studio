@@ -17,6 +17,7 @@ from PySide6.QtGui import (QPixmap, QImage, QIcon, QAction, QKeySequence, QFont,
 import spatialFiltering as sf
 import point_operations as po
 import frequency_domain as fd
+import histogram_processing as hp
 
 # --- STYLING ---
 SLIDER_STYLE = """
@@ -1031,6 +1032,26 @@ class FullScreenView(QWidget):
     def mouseDoubleClickEvent(self, event): self.close()
 
 # --- MAIN WINDOW ---
+class HistogramPlot(QWidget):
+    def __init__(self, counts, parent=None):
+        super().__init__(parent); self.counts = counts; self.setMinimumSize(720, 420)
+    def paintEvent(self, event):
+        painter = QPainter(self); painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.fillRect(self.rect(), QColor("#0f172a"))
+        left, top, right, bottom = 58, 24, self.width()-22, self.height()-48
+        max_count = max(self.counts) or 1
+        painter.setPen(QPen(QColor("#94a3b8"), 1))
+        painter.drawLine(left, top, left, bottom); painter.drawLine(left, bottom, right, bottom)
+        painter.setPen(QColor("#cbd5e1")); painter.drawText(8, top+5, str(max_count))
+        painter.drawText(left-8, bottom+24, "0"); painter.drawText(right-26, bottom+24, "255")
+        painter.drawText((left+right)//2-38, self.height()-8, "Intensity (0-255)")
+        bar_w=(right-left)/256
+        painter.setPen(Qt.PenStyle.NoPen); painter.setBrush(QColor("#3b82f6"))
+        for i, value in enumerate(self.counts):
+            bh=(bottom-top)*value/max_count
+            painter.drawRect(QRectF(left+i*bar_w, bottom-bh, max(1.0, bar_w), bh))
+
+
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
@@ -1160,7 +1181,7 @@ class MainWindow(QMainWindow):
         self.point_btn = QPushButton("Point Operations"); self.point_btn.setToolTip("Change each pixel on its own: brightness, contrast, gamma, threshold, invert, grayscale"); self.point_btn.setCheckable(True); self.point_btn.setStyleSheet(OP_BUTTON_STYLE); self.point_btn.clicked.connect(lambda: self.select_operation('point')); mlay.addWidget(self.point_btn)
         self.spatial_btn = QPushButton("Spatial Filtering"); self.spatial_btn.setToolTip("Filters that work on each pixel's neighbourhood: blur, sharpen, edge detection"); self.spatial_btn.setCheckable(True); self.spatial_btn.setStyleSheet(OP_BUTTON_STYLE); self.spatial_btn.clicked.connect(lambda: self.select_operation('spatial')); mlay.addWidget(self.spatial_btn)
         self.frequency_btn = QPushButton("Frequency-Domain"); self.frequency_btn.setToolTip("Filter the image through its Fourier transform: low pass, high pass, spectrum viewer"); self.frequency_btn.setCheckable(True); self.frequency_btn.setStyleSheet(OP_BUTTON_STYLE); self.frequency_btn.clicked.connect(lambda: self.select_operation('frequency')); mlay.addWidget(self.frequency_btn)
-        self.histogram_btn = QPushButton("Histogram Processing"); self.histogram_btn.setToolTip("Work on the brightness distribution: histogram view, equalisation, contrast stretch (coming soon)"); self.histogram_btn.setCheckable(True); self.histogram_btn.setStyleSheet(OP_BUTTON_STYLE); self.histogram_btn.clicked.connect(lambda: self.select_operation('histogram')); mlay.addWidget(self.histogram_btn)
+        self.histogram_btn = QPushButton("Histogram Processing"); self.histogram_btn.setToolTip("Analyze and improve image brightness using histogram, equalization, and contrast stretch"); self.histogram_btn.setCheckable(True); self.histogram_btn.setStyleSheet(OP_BUTTON_STYLE); self.histogram_btn.clicked.connect(lambda: self.select_operation('histogram')); mlay.addWidget(self.histogram_btn)
         self.geometric_btn = QPushButton("Geometric Transformations"); self.geometric_btn.setToolTip("Resize, rotate and move the image, with a choice of interpolation (coming soon)"); self.geometric_btn.setCheckable(True); self.geometric_btn.setStyleSheet(OP_BUTTON_STYLE); self.geometric_btn.clicked.connect(lambda: self.select_operation('geometric')); mlay.addWidget(self.geometric_btn)
         mlay.addStretch()
 
@@ -1435,7 +1456,7 @@ class MainWindow(QMainWindow):
     def _commit_short_to_long(self):
         if not self.short_term_history: return
         names = [name for _, name, _ in self.short_term_history]
-        prefix = {'point': 'Point', 'spatial': 'Spatial', 'frequency': 'Frequency'}.get(self.current_operation_type, 'Operation')
+        prefix = {'point': 'Point', 'spatial': 'Spatial', 'frequency': 'Frequency', 'histogram': 'Histogram'}.get(self.current_operation_type, 'Operation')
         combined_name = f"{prefix} ({', '.join(names)})"
         final_pixmap = self.short_term_history[-1][0]
         final_state = self.short_term_history[-1][2]
@@ -2222,14 +2243,80 @@ class MainWindow(QMainWindow):
             bl.addWidget(QLabel(f"<b style='color:#22c55e;font-size:15px;font-weight:bold;'>{title}</b>"))
         return box, bl
 
+    def show_histogram(self):
+        if self.original_pixmap is None:
+            self.show_toast("Warning: Open an image first"); return
+        base = self._get_base_for_render()
+        counts = hp.histogram(numpy_to_list(pixmap_to_numpy(base)))
+        dialog = QDialog(self); dialog.setWindowTitle("Image Histogram"); dialog.setStyleSheet(DARK_THEME)
+        layout = QVBoxLayout(dialog)
+        heading = QLabel("Grayscale Intensity Histogram (0-255)")
+        heading.setStyleSheet("color:#22c55e;font-size:17px;font-weight:bold;")
+        layout.addWidget(heading); layout.addWidget(HistogramPlot(counts, dialog))
+        close = QPushButton("Close"); close.clicked.connect(dialog.accept); layout.addWidget(close, alignment=Qt.AlignmentFlag.AlignCenter)
+        dialog.resize(780, 500); dialog.exec()
+
+    def apply_histogram_operation(self, operation, name):
+        if self.original_pixmap is None:
+            self.show_toast("Warning: Open an image first"); return
+        if self._is_busy: return
+        base = self._get_base_for_render()
+        self._is_busy = True; self._show_loading()
+        def task():
+            image = numpy_to_list(pixmap_to_numpy(base))
+            result = operation(image)
+            return list_to_numpy(result)
+        worker = DSPWorker(task, "histogram")
+        worker.signals.timed.connect(self._on_op_time)
+        worker.signals.finished.connect(lambda arr: self._on_histogram_done(arr, name))
+        worker.signals.error.connect(lambda e: (QMessageBox.critical(self, "Histogram Error", str(e)), self._hide_loading(), self._set_not_busy()))
+        self._workers.append(worker); self.threadpool.start(worker)
+
+    def _on_histogram_done(self, arr, name):
+        self._set_not_busy(); self._hide_loading()
+        if arr is None: return
+        self._add_to_short_term(name, numpy_to_pixmap(arr))
+        if hasattr(self, "apply_histogram_btn"):
+            self.apply_histogram_btn.setEnabled(True)
+            self.apply_histogram_btn.setStyleSheet(self.BTN_APPLY_GREEN)
+
+    def auto_stretch_preview(self):
+        if self.original_pixmap is None:
+            self.show_toast("Warning: Open an image first"); return
+        if self._is_busy: return
+        base = self._get_base_for_render()
+        if base is None: return
+        image = numpy_to_list(pixmap_to_numpy(base))
+        low, high = hp.auto_stretch_limits(image, 1.0, 99.0)
+        self.min_thresh_slider.blockSignals(True)
+        self.max_thresh_slider.blockSignals(True)
+        self.min_thresh_slider.setValue(low)
+        self.max_thresh_slider.setValue(high)
+        self.min_val_label.setText(str(low))
+        self.max_val_label.setText(str(high))
+        self.min_thresh_slider.blockSignals(False)
+        self.max_thresh_slider.blockSignals(False)
+        self.apply_histogram_operation(
+            lambda arr: hp.contrast_stretch(arr, low, high),
+            f"Auto Contrast Stretch ({low}-{high})"
+        )
+
+    def commit_histogram(self):
+        if not self.short_term_history or self.current_operation_type != "histogram":
+            self.show_toast("Warning: Apply a histogram operation first"); return
+        self._commit_short_to_long()
+        self.reset_histogram()
+        self.show_toast("Histogram operation applied successfully")
+        self.back_to_menu()
+
     # ========== HISTOGRAM OPS ==========
     def create_histogram_page(self):
         p = QWidget(); lay = QVBoxLayout(p); lay.setContentsMargins(16, 16, 16, 16); lay.setSpacing(14)
         box, bl = self.settings_group("Histogram Visualization")
-        sh = QPushButton("Show Histogram"); sh.setToolTip("Draw the brightness histogram of the current image (coming soon)"); sh.setStyleSheet(ACTION_BTN_STYLE); sh.clicked.connect(lambda: self._show_coming_soon("Histogram Visualization")); bl.addWidget(sh)
+        sh = QPushButton("Show Histogram"); sh.setToolTip("Show the current image grayscale intensity distribution from 0 to 255"); sh.setStyleSheet(ACTION_BTN_STYLE); sh.clicked.connect(self.show_histogram); bl.addWidget(sh)
         lay.addWidget(box)
         box, bl = self.settings_group("Histogram Equalization")
-        eq = QPushButton("Equalize Histogram"); eq.setToolTip("Spread the brightness values evenly across the whole range (coming soon)"); eq.setStyleSheet(ACTION_BTN_STYLE); eq.clicked.connect(lambda: self._show_coming_soon("Histogram Equalization")); bl.addWidget(eq)
+        eq = QPushButton("Equalize Histogram"); eq.setToolTip("Improve image contrast by redistributing grayscale intensity values"); eq.setStyleSheet(ACTION_BTN_STYLE); eq.clicked.connect(lambda: self.apply_histogram_operation(hp.equalize, "Histogram Equalization")); bl.addWidget(eq)
         lay.addWidget(box)
         box, bl = self.settings_group("Contrast Stretch")
         self.min_thresh_slider = QSlider(Qt.Orientation.Horizontal); self.min_thresh_slider.setToolTip("Lower end of the brightness range kept by the stretch"); self.min_thresh_slider.setRange(0, 255); self.min_thresh_slider.setValue(0); self.min_thresh_slider.setStyleSheet(SLIDER_STYLE)
@@ -2238,10 +2325,20 @@ class MainWindow(QMainWindow):
         self.max_val_label = QLabel("255"); self.max_val_label.setStyleSheet("color:#22c55e;font-weight:bold;font-size:16px;"); self.max_val_label.setMinimumWidth(40); self.max_val_label.setAlignment(Qt.AlignmentFlag.AlignRight)
         def on_min(v):
             self.min_val_label.setText(str(v))
-            if v > self.max_thresh_slider.value(): self.max_thresh_slider.blockSignals(True); self.max_thresh_slider.setValue(v); self.max_val_label.setText(str(v)); self.max_thresh_slider.blockSignals(False)
+            if v >= self.max_thresh_slider.value():
+                new_max = min(255, v + 1)
+                self.max_thresh_slider.blockSignals(True)
+                self.max_thresh_slider.setValue(new_max)
+                self.max_val_label.setText(str(new_max))
+                self.max_thresh_slider.blockSignals(False)
         def on_max(v):
             self.max_val_label.setText(str(v))
-            if v < self.min_thresh_slider.value(): self.min_thresh_slider.blockSignals(True); self.min_thresh_slider.setValue(v); self.min_val_label.setText(str(v)); self.min_thresh_slider.blockSignals(False)
+            if v <= self.min_thresh_slider.value():
+                new_min = max(0, v - 1)
+                self.min_thresh_slider.blockSignals(True)
+                self.min_thresh_slider.setValue(new_min)
+                self.min_val_label.setText(str(new_min))
+                self.min_thresh_slider.blockSignals(False)
         self.min_thresh_slider.valueChanged.connect(on_min); self.max_thresh_slider.valueChanged.connect(on_max)
         mr = QHBoxLayout(); mr.addWidget(QLabel("Min Threshold:")); mr.addWidget(self.min_thresh_slider); mr.addWidget(self.min_val_label); bl.addLayout(mr)
         xr = QHBoxLayout(); xr.addWidget(QLabel("Max Threshold:")); xr.addWidget(self.max_thresh_slider); xr.addWidget(self.max_val_label); bl.addLayout(xr)
@@ -2249,7 +2346,9 @@ class MainWindow(QMainWindow):
         r = QPushButton("Reset"); r.setStyleSheet(RESET_BTN_STYLE)
         r.setToolTip("Drop every change made so far and go back to the original image")
         r.clicked.connect(self.reset_current_session); lay.addWidget(r)
-        b = QPushButton("Apply Stretch"); b.setToolTip("Apply the contrast stretch to the image (coming soon)"); b.setStyleSheet(APPLY_BTN_STYLE); b.clicked.connect(lambda: self._show_coming_soon("Contrast Stretch")); lay.addWidget(b); lay.addStretch(); return p
+        b = QPushButton("Preview Stretch"); b.setToolTip("Preview contrast stretching with the selected intensity limits"); b.setStyleSheet(APPLY_BTN_STYLE); b.clicked.connect(lambda: self.apply_histogram_operation(lambda image: hp.contrast_stretch(image, self.min_thresh_slider.value(), self.max_thresh_slider.value()), "Contrast Stretch")); lay.addWidget(b)
+        auto = QPushButton("Auto Stretch (1%-99%)"); auto.setToolTip("Choose stretch limits from the image histogram while ignoring the darkest and brightest 1% of pixels"); auto.setStyleSheet(ACTION_BTN_STYLE); auto.clicked.connect(self.auto_stretch_preview); lay.addWidget(auto)
+        self.apply_histogram_btn = QPushButton("Apply Histogram Operation"); self.apply_histogram_btn.setStyleSheet(APPLY_BTN_STYLE); self.apply_histogram_btn.setEnabled(False); self.apply_histogram_btn.clicked.connect(self.commit_histogram); lay.addWidget(self.apply_histogram_btn); lay.addStretch(); return p
     def reset_histogram(self):
         self.min_thresh_slider.blockSignals(True); self.max_thresh_slider.blockSignals(True)
         self.min_thresh_slider.setValue(0); self.max_thresh_slider.setValue(255)
@@ -2311,3 +2410,5 @@ if __name__ == "__main__":
     window.showMaximized()
     QTimer.singleShot(0, lambda: window.sound_board.play("startup"))
     sys.exit(app.exec())
+
+
