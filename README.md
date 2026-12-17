@@ -19,7 +19,7 @@ the file.
 | Histogram processing (histogram, equalisation, contrast stretch) | `histogram_processing.py` | محمد رجب محمد قرني — 2023170495 |
 | Frequency domain (from-scratch FFT, masks, filtering, spectrum) | `frequency_domain.py` | يوسف محمد شعبان علي — 20241701033، يوسف امير امام امام — 20241701009 |
 | Geometric transformations | not implemented yet | أحمد حجاج أحمد شعبان — 20241700022 |
-| Interface (window, canvas, panels, history, threading) | `gui.py` | يوسف محمد شعبان علي — 20241701033، أحمد حجاج أحمد شعبان — 20241700022 |
+| Interface (window, canvas, panels, history, threading) | `gui.py` | يوسف محمد شعبان علي — 20241701033، أحمد حجاج أحمد شعبان — 20241700022، محمد رجب محمد قرني — 2023170495 |
 
 The Windows executable (gui.exe) is on the Releases page: https://github.com/ahmedhaggag2005/Image-Processing-Studio/releases/tag/v1
 
