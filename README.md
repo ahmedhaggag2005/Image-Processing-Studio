@@ -1,7 +1,8 @@
 # Image Processing Studio
 
-An interactive desktop image-processing application. Load an image, apply point, spatial or
-frequency-domain operations, compare the result against the original, and export it.
+An interactive desktop image-processing application. Load an image, apply point, spatial,
+histogram, frequency-domain or geometric operations, compare the result against the original,
+and export it.
 
 Built as the Project 6 deliverable for the Image Processing course (FCIS, Ain Shams University).
 
@@ -15,10 +16,10 @@ the file.
 | Part | File | Written by |
 |---|---|---|
 | Point operations (brightness, contrast, negative, grayscale, gamma, thresholding) | `point_operations.py` | عبدالرحمن وليد محمود عطية — 2023170323 |
-| Spatial filtering (2D convolution, mean/Gaussian blur, sharpen, edge detection) | `spatialFiltering.py` | زياد هشام زكى أحمد طه — 2023170245 |
+| Spatial filtering (2D convolution, mean/Gaussian blur, sharpen, edge detection, emboss, median noise removal) | `spatialFiltering.py` | زياد هشام زكى أحمد طه — 2023170245 |
 | Histogram processing (histogram, equalisation, contrast stretch) | `histogram_processing.py` | محمد رجب محمد قرني — 2023170495 |
 | Frequency domain (from-scratch FFT, masks, filtering, spectrum) | `frequency_domain.py` | يوسف محمد شعبان علي — 20241701033، يوسف امير امام امام — 20241701009 |
-| Geometric transformations | not implemented yet | أحمد حجاج أحمد شعبان — 20241700022 |
+| Geometric transformations (rotation, scaling, translation, three interpolations) | `geometric_transformations.py` | أحمد حجاج أحمد شعبان — 20241700022 |
 | Interface (window, canvas, panels, history, threading) | `gui.py` | يوسف محمد شعبان علي — 20241701033، أحمد حجاج أحمد شعبان — 20241700022، محمد رجب محمد قرني — 2023170495 |
 
 The Windows executable (gui.exe) is on the Releases page: https://github.com/ahmedhaggag2005/Image-Processing-Studio/releases/tag/v1
@@ -42,8 +43,15 @@ Zero-padded 2D convolution implemented from scratch, with the kernels built in c
 |---|---|
 | Mean (box) blur | k × k, k = 3 … 11 (odd) |
 | Gaussian blur | k × k, σ = k / 6, k = 3 … 11 (odd) |
-| Sharpen | 3 × 3 Laplacian, strength 0 … 100% |
+| Sharpen | 3 × 3 sharpening kernel, strength 0 … 100% |
 | Edge detection | 3 × 3 |
+| Emboss | 3 × 3 relief kernel, output offset by +128 |
+| Noise removal (median) | 3 × 3 median, clears salt-and-pepper noise |
+
+The page stacks whatever is enabled in one fixed order: mean blur, Gaussian blur, sharpen, edge
+detection, emboss, then median. Each step is off at its default (k = 3 for the two blurs, 50%
+for the sharpen strength), so any combination can be switched on and previewed live, and
+**Apply** commits the combined result to the history.
 
 ### Frequency domain — `frequency_domain.py`
 A radix-2 FFT written from scratch (no `numpy.fft`), then the filtering built on top of it.
@@ -59,6 +67,36 @@ A radix-2 FFT written from scratch (no `numpy.fft`), then the filtering built on
   dragging stays responsive; Apply runs the same filter at full resolution and adds it to the
   history.
 
+### Histogram processing — `histogram_processing.py`
+Plain Python loops over pixel lists, no NumPy in this module.
+
+| Action | What it does |
+|---|---|
+| Show Histogram | draws the grayscale intensity distribution, 0 … 255, in its own window |
+| Equalize Histogram | contrast-limited histogram equalisation, so a few dominant intensities do not swallow the rest of the range |
+| Contrast Stretch | remaps the luminance between the **Min Threshold** and **Max Threshold** sliders (0 … 255, the two never cross) onto the full 0 … 255 range |
+| Auto Stretch (1%–99%) | picks the stretch limits from the image histogram, ignoring the darkest and brightest 1% of pixels, then applies the stretch |
+| Preview Stretch | applies the stretch with the limits currently on the sliders |
+| Apply Histogram Operation | commits the previewed result to the history |
+
+Equalisation and stretching are computed on luminance and then re-applied as a per-pixel
+brightness delta, so a colour image keeps its colours instead of turning grey.
+
+### Geometric transformations — `geometric_transformations.py`
+Forward matrices built in code, inverse mapping over the destination canvas, and the
+interpolation written from scratch.
+
+| Control | Range |
+|---|---|
+| Interpolation | Nearest Neighbor, Bilinear (default), Bicubic |
+| Rotation | −360° … +360°, around the image centre |
+| Scaling | 0.1× … 5.0× |
+| Translation | X and Y offset, −500 … +500 px |
+
+The destination canvas is resized to fit the rotated and scaled image, and the area outside the
+picture is left transparent. Moving a control previews the result after a short debounce, and
+**Apply Transformation** commits it to the history.
+
 ### Interface — `gui.py`
 - Dark themed Qt (PySide6) interface with a canvas, per-category control panels and sliders.
 - The five section buttons in the side panel carry a coloured icon drawn in code (no image
@@ -68,6 +106,8 @@ A radix-2 FFT written from scratch (no `numpy.fft`), then the filtering built on
   Transformations. They are 24 px, share one stroke weight and one rounded shape language, and
   each keeps its own colour in the normal and the selected state. Every other button in the
   window, including the toolbar, the operation pages and the panel footer, is text only.
+- The Histogram and Geometric pages group their controls in bordered panels, one per block of
+  controls, and every control carries a one-line tooltip.
 - **Open Image** button in the toolbar, or `Ctrl+O`, opens the same file dialog as double-clicking
   the canvas.
 - Drag an image file (png, jpg, jpeg, bmp, gif, tiff, webp) from Explorer onto the window or the
@@ -153,22 +193,16 @@ A radix-2 FFT written from scratch (no `numpy.fft`), then the filtering built on
   The folder is bundled by `gui.spec`, and the paths are resolved from the script directory, or
   from the PyInstaller extraction folder when frozen.
 
-### Placeholders
-Two buttons in the Spatial panel (emboss, median filter) and the Geometric Transformations
-category (interpolation method, rotation, scaling, translation) are placeholders that report
-"coming soon". The Histogram category (visualisation, equalisation, contrast stretch) is
-implemented in `histogram_processing.py`, added Dec 17. On those pages the settings sit in
-bordered panels, one per block of controls, and every control carries a tooltip describing what
-it will do once the section works.
-
 ## Project structure
 
 | Path | What it is |
 |---|---|
 | `gui.py` | The application: window, canvas, panels, history, threading |
 | `point_operations.py` | Brightness, contrast, negative, grayscale, gamma, thresholding |
-| `spatialFiltering.py` | Convolution, mean/Gaussian blur, sharpen, edge detection |
+| `spatialFiltering.py` | Convolution, mean/Gaussian blur, sharpen, edge detection, emboss, median noise removal |
 | `frequency_domain.py` | From-scratch FFT, masks, frequency filtering, spectrum |
+| `histogram_processing.py` | Histogram, equalisation, contrast stretch |
+| `geometric_transformations.py` | Rotation, scaling, translation matrices and the three interpolations |
 | `gui.spec` | PyInstaller build definition (windowed, `logo.ico`) |
 | `samples/` | Sample images for testing |
 | `sounds/` | Short sounds the interface plays (`snd-1.mp3` at startup, `snd-2.mp3` when closing, `snd-3.mp3` on a confirmed discard, `snd-4.mp3` on entering Clean View or Curtain Compare, `snd-5.mp3` on Export, `snd-6.mp3` on the Close Image dialog, `snd-7.mp3` while an operation runs, `click.wav` on every enabled button press) |
@@ -177,7 +211,7 @@ it will do once the section works.
 ## Requirements
 
 - Python 3.10 or newer
-- `PySide6`
+- `PySide6` (the full package, which includes QtMultimedia for the sounds)
 - `numpy`
 
 ```bash
@@ -199,6 +233,10 @@ No Python and no packages are needed to run the app.
 2. Put the file in any folder and double-click it.
 3. If Windows shows "Windows protected your PC", click **More info** then **Run anyway**. The executable is not code-signed, so this warning is expected.
 4. Click **Open** and pick one of the images in `samples/`.
+
+The published v1 executable was built before the histogram and geometric pages were added and
+before the sounds were bundled, so it is behind the code in this repository. Build a fresh one
+with the steps below to get every feature described above.
 
 ## Build a standalone executable
 
