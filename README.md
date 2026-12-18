@@ -91,11 +91,13 @@ interpolation written from scratch.
 | Interpolation | Nearest Neighbor, Bilinear (default), Bicubic |
 | Rotation | −360° … +360°, around the image centre |
 | Scaling | 0.1× … 5.0× |
-| Translation | X and Y offset, −500 … +500 px |
+| Translation | X and Y offset in pixels, −500 … +500, the same range for every image |
 
 The destination canvas is resized to fit the rotated and scaled image, and the area outside the
-picture is left transparent. Moving a control previews the result after a short debounce, and
-**Apply Transformation** commits it to the history.
+picture is left transparent. The offset is a pixel shift applied after the rotation and the
+scaling, so it moves the picture inside the canvas the transformation produced; an offset larger
+than the canvas moves part of the picture out of view. Moving a control previews the result after
+a short debounce, and **Apply Transformation** commits it to the history.
 
 ### Interface — `gui.py`
 - Dark themed Qt (PySide6) interface with a canvas, per-category control panels and sliders.
