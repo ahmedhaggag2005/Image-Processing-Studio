@@ -10,8 +10,17 @@ Built as the Project 6 deliverable for the Image Processing course (FCIS, Ain Sh
 
 ## Team
 
-Project 6, Milestone 1. Every module carries its author's name and student ID at the top of
-the file.
+Project 6, the complete project: the five operation modules and the interface are all
+implemented. The five modules and their authors:
+
+| File | Author | Student ID |
+|---|---|---|
+| `point_operations.py` | عبدالرحمن وليد محمود عطية | 2023170323 |
+| `spatialFiltering.py` | زياد هشام زكى أحمد طه | 2023170245 |
+| `histogram_processing.py` | محمد رجب محمد قرني | 2023170495 |
+| `frequency_domain.py` | يوسف محمد شعبان علي | 20241701033 |
+| `frequency_domain.py` | يوسف امير امام امام | 20241701009 |
+| `geometric_transformations.py` | أحمد حجاج أحمد شعبان | 20241700022 |
 
 | Part | File | Written by |
 |---|---|---|
@@ -22,7 +31,7 @@ the file.
 | Geometric transformations (rotation, scaling, translation, three interpolations) | `geometric_transformations.py` | أحمد حجاج أحمد شعبان — 20241700022 |
 | Interface (window, canvas, panels, history, threading) | `gui.py` | يوسف محمد شعبان علي — 20241701033، أحمد حجاج أحمد شعبان — 20241700022، محمد رجب محمد قرني — 2023170495 |
 
-The Windows executable (gui.exe) is on the Releases page: https://github.com/ahmedhaggag2005/Image-Processing-Studio/releases/tag/v1
+The Windows executable (gui.exe) is in the repository: https://github.com/ahmedhaggag2005/Image-Processing-Studio/raw/main/dist/gui.exe. This is the latest build and it contains all five sections.
 
 ## Features
 
@@ -195,6 +204,32 @@ a short debounce, and **Apply Transformation** commits it to the history.
   The folder is bundled by `gui.spec`, and the paths are resolved from the script directory, or
   from the PyInstaller extraction folder when frozen.
 
+## Demo video
+
+`demo/demo.mp4` is a four-minute screen recording of the application: opening an image, point
+operations, spatial filtering, the frequency-domain page with a high-pass filter and the
+magnitude spectrum, Clean View, and closing the image. It was recorded before the histogram and
+geometric pages were added, so those two pages are not shown in it.
+
+## Screenshots
+
+![Logo](logo.png)
+
+Sample images for testing are in `samples/`:
+
+- `samples/1.jpg`, `samples/2.webp`, `samples/3.webp`, `samples/camera_original-1.png`,
+  `samples/test-image-500x500.jpg`
+- `samples/POINT OPERATIONS TST.png` is a thresholding result, and
+  `samples/Comparison POINT OPERATIOMS.png` is the original and the result side by side, exported
+  from the app.
+- `samples/photo_2026-12-16_21-32-29.jpg`, `samples/photo_2026-12-16_21-32-36.jpg`,
+  `samples/photo_2026-12-16_21-51-34.jpg` and `samples/photo_2026-12-16_21-51-52.jpg` are photos
+  used while testing.
+
+![Sample image](samples/1.jpg)
+
+![Test image](samples/test-image-500x500.jpg)
+
 ## Project structure
 
 | Path | What it is |
@@ -206,6 +241,8 @@ a short debounce, and **Apply Transformation** commits it to the history.
 | `histogram_processing.py` | Histogram, equalisation, contrast stretch |
 | `geometric_transformations.py` | Rotation, scaling, translation matrices and the three interpolations |
 | `gui.spec` | PyInstaller build definition (windowed, `logo.ico`) |
+| `demo/` | Screen recording of the application (`demo.mp4`, four minutes) |
+| `dist/` | The built Windows executable, `gui.exe` |
 | `samples/` | Sample images for testing |
 | `sounds/` | Short sounds the interface plays (`snd-1.mp3` at startup, `snd-2.mp3` when closing, `snd-3.mp3` on a confirmed discard, `snd-4.mp3` on entering Clean View or Curtain Compare, `snd-5.mp3` on Export, `snd-6.mp3` on the Close Image dialog, `snd-7.mp3` while an operation runs, `click.wav` on every enabled button press) |
 | `logo.png`, `logo.ico` | Application icon |
@@ -230,15 +267,14 @@ python gui.py
 
 No Python and no packages are needed to run the app.
 
-1. Download **gui.exe** directly: https://github.com/ahmedhaggag2005/Image-Processing-Studio/releases/download/v1/gui.exe
-   or open the release page: https://github.com/ahmedhaggag2005/Image-Processing-Studio/releases/tag/v1
+1. Download **gui.exe** directly: https://github.com/ahmedhaggag2005/Image-Processing-Studio/raw/main/dist/gui.exe
+   This is the latest build and it contains all five sections: point, spatial, histogram, frequency-domain and geometric.
 2. Put the file in any folder and double-click it.
 3. If Windows shows "Windows protected your PC", click **More info** then **Run anyway**. The executable is not code-signed, so this warning is expected.
 4. Click **Open** and pick one of the images in `samples/`.
 
-The published v1 executable was built before the histogram and geometric pages were added and
-before the sounds were bundled, so it is behind the code in this repository. Build a fresh one
-with the steps below to get every feature described above.
+The executable in `dist/` bundles all five modules and the sounds, so every feature described
+above is in it. Build a fresh one with the steps below after any change.
 
 ## Build a standalone executable
 
